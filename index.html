@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Must &amp; Have To in the Past</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f6f7f9;
+      color: #1e293b;
+      margin: 0;
+      padding: 24px;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    h1 { margin: 0 0 8px; font-size: 26px; }
+    h2 { margin: 0 0 10px; font-size: 19px; }
+    p { margin: 0 0 10px; line-height: 1.55; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      background: #e0f2fe;
+      color: #0369a1;
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .q { margin-bottom: 16px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    button {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #0f172a;
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    button:hover { background: #f1f5f9; }
+    button.ok { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+    button.no { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+    .fb { font-size: 13px; color: #334155; margin-top: 6px; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Must &amp; Have To in the Past</h1>
+      <p>Simple guide and quick practice. No heavy grammar words.</p>
+    </div>
+
+    <div class="card">
+      <h2>1. Have to in the Past (Rules &amp; Outside Pressure)</h2>
+      <p><strong>Must</strong> has no past form for rules. For past jobs, rules, or outside pressure, use <strong>had to</strong>.</p>
+      <div class="grid">
+        <div class="box">
+          <span class="tag">had to + verb</span>
+          <p>You needed to do it because of a rule, boss, or situation.</p>
+          <p><em>We had to sign the form before 5 p.m.</em></p>
+        </div>
+        <div class="box">
+          <span class="tag">didn't have to + verb</span>
+          <p>There was no need to do it.</p>
+          <p><em>We didn't have to go to the office.</em></p>
+        </div>
+        <div class="box">
+          <span class="tag">Present tip</span>
+          <p>In the present, <strong>have to</strong> feels like an outside rule; <strong>must</strong> often feels more personal or strong. In the past, just use <strong>had to</strong>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Guessing About the Past</h2>
+      <div class="grid">
+        <div class="box">
+          <span class="tag">must have + V3</span>
+          <p>Almost sure it happened.</p>
+          <p><em>They must have missed the train.</em></p>
+        </div>
+        <div class="box">
+          <span class="tag">can't have + V3</span>
+          <p>Almost sure it did NOT happen.</p>
+          <p><em>He can't have signed it — he was away.</em></p>
+        </div>
+        <div class="box">
+          <span class="tag">might / may / could have + V3</span>
+          <p>Maybe it happened. (Note: <strong>might not / may not have</strong> = maybe not; <strong>couldn't have</strong> = impossible.)</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>3. Quick Check</h2>
+      <div id="quiz"></div>
+    </div>
+  </div>
+
+  <script>
+    const items = [
+      {
+        text: "1. Yesterday we ____ finish the report before lunch because the client asked.",
+        options: ["must", "had to", "mustn't"],
+        answer: 1,
+        note: "Use had to for a past rule or outside request."
+      },
+      {
+        text: "2. Good news: we ____ print three copies. Digital was fine.",
+        options: ["didn't have to", "mustn't", "hadn't to"],
+        answer: 0,
+        note: "Didn't have to means there was no need."
+      },
+      {
+        text: "3. The lights are off. Everyone ____ gone home.",
+        options: ["had to", "must have", "can't have"],
+        answer: 1,
+        note: "Must have + V3 is a strong guess that it happened."
+      },
+      {
+        text: "4. She ____ sent the email — her laptop wasn't even on.",
+        options: ["must have", "had to", "can't have"],
+        answer: 2,
+        note: "Can't have + V3 means it almost certainly didn't happen."
+      }
+    ];
+
+    const root = document.getElementById("quiz");
+    items.forEach((item) => {
+      const box = document.createElement("div");
+      box.className = "q";
+      box.innerHTML = `<div><strong>${item.text}</strong></div>`;
+      const opts = document.createElement("div");
+      opts.className = "opts";
+      const fb = document.createElement("div");
+      fb.className = "fb";
+
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.onclick = () => {
+          [...opts.children].forEach((b) => b.classList.remove("ok", "no"));
+          if (i === item.answer) {
+            btn.classList.add("ok");
+            fb.textContent = "Correct — " + item.note;
+          } else {
+            btn.classList.add("no");
+            fb.textContent = "Try again — " + item.note;
+          }
+        };
+        opts.appendChild(btn);
+      });
+
+      box.appendChild(opts);
+      box.appendChild(fb);
+      root.appendChild(box);
+    });
+  </script>
+</body>
+</html>
